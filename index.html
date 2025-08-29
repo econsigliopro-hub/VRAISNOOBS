@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Les Vrais Noobs — FX+ Premium</title>
+  <meta name="theme-color" content="#0a0013" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <header class="header">
+    <div class="brand">
+      <img src="logo.png" alt="Noobs FX+ logo" class="brand__logo" />
+      <div class="brand__text">
+        <h1>Les Vrais Noobs <span class="badge">FX+</span></h1>
+        <p class="subtitle">Jeu de soirée — rapide, sexy* et incroyablement fun</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Onboarding ultra simple -->
+    <section class="card setup">
+      <h2>1) Les joueurs</h2>
+      <div class="row">
+        <input id="playerName" class="input" type="text" inputmode="text" placeholder="Ajoute un prénom et tape Entrée" aria-label="Nouveau joueur" />
+        <button id="addPlayer" class="btn primary">Ajouter</button>
+        <button id="bulkSample" class="btn ghost" title="Exemple">+ Exemple</button>
+        <button id="shufflePlayers" class="btn ghost" title="Mélanger">🔀</button>
+        <button id="clearPlayers" class="btn ghost" title="Vider">🗑️</button>
+      </div>
+      <div id="playerChips" class="chips" aria-live="polite"></div>
+    </section>
+
+    <section class="card setup">
+      <h2>2) Catégories</h2>
+      <div id="categoryToggles" class="grid"></div>
+      <div class="row mt-6">
+        <label class="switch">
+          <input type="checkbox" id="mixMode" />
+          <span>Mode Mix (pioche dans plusieurs catégories)</span>
+        </label>
+        <button id="randomCategory" class="btn ghost">🎲 Au hasard</button>
+      </div>
+    </section>
+
+    <section class="card setup">
+      <h2>3) Options</h2>
+      <div class="optgrid">
+        <label class="switch"><input id="optSfx" type="checkbox" checked /><span>Sons</span></label>
+        <label class="switch"><input id="optVibe" type="checkbox" checked /><span>Vibration</span></label>
+        <label class="switch"><input id="optConfetti" type="checkbox" checked /><span>Confettis</span></label>
+        <label class="switch"><input id="optRemember" type="checkbox" checked /><span>Mémoriser joueurs</span></label>
+        <label class="switch">
+          <span>Timer</span>
+          <select id="optTimer" class="select">
+            <option value="0">Off</option>
+            <option value="10" selected>10s</option>
+            <option value="20">20s</option>
+            <option value="30">30s</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card game">
+      <div class="status">
+        <div>Au tour de : <span id="turnName">—</span></div>
+        <div id="timer" class="timer" hidden>
+          <svg viewBox="0 0 120 120" role="img" aria-label="minuteur">
+            <circle cx="60" cy="60" r="54" class="track"></circle>
+            <circle cx="60" cy="60" r="54" class="progress" id="progress"></circle>
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" id="timerText">10</text>
+          </svg>
+        </div>
+      </div>
+      <div id="cardText" class="cardText">Ajoute des joueurs et sélectionne au moins une catégorie</div>
+      <div class="actions">
+        <button id="refuse" class="btn danger">Refuser</button>
+        <button id="next" class="btn primary big">Suivant</button>
+      </div>
+      <p class="hint">Refuser = <b>2 à 7</b> gorgées 🍻 — Toujours <b>consentement</b> et fun bienveillant.*</p>
+    </section>
+
+    <section class="card setup">
+      <h2>Créer tes cartes</h2>
+      <div class="row">
+        <input id="customInput" class="input" type="text" placeholder="Écris une carte (tu peux utiliser {player})" />
+        <button id="addCustom" class="btn primary">Ajouter</button>
+        <button id="clearCustom" class="btn ghost">Vider Custom</button>
+      </div>
+      <div id="customCount" class="muted">0 carte custom</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>* Ambiance flirt et spicy, jamais explicite. Bois responsablement.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
